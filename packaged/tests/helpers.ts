@@ -53,6 +53,9 @@ export function prepareTestEnv(): string {
   delete process.env.TURSO_DATABASE_URL;
   delete process.env.CURSOR_APP_ID;
   delete process.env.AI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.AI_BASE_URL;
+  delete process.env.AI_MODEL;
   delete process.env.STRIPE_SECRET_KEY;
   delete process.env.STRIPE_WEBHOOK_SECRET;
   delete process.env.RESEND_API_KEY;

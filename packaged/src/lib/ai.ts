@@ -1,6 +1,7 @@
 import {
   MAX_AI_INPUT_CHARS,
   MAX_AI_OUTPUT_TOKENS,
+  aiApiKey,
   aiBaseUrl,
   aiModel,
 } from "./config";
@@ -58,8 +59,8 @@ function extractJson(text: string): unknown {
 export function createLiveAiClient(fetchImpl: typeof fetch = fetch): AiClient {
   return {
     async generateReport({ feedback, projectContext }) {
-      const apiKey = process.env.AI_API_KEY?.trim();
-      if (!apiKey) throw new AiError("AI_API_KEY is not configured.");
+      const apiKey = aiApiKey();
+      if (!apiKey) throw new AiError("GEMINI_API_KEY is not configured.");
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 45_000);

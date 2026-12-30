@@ -22,9 +22,10 @@ The app listens on [http://127.0.0.1:43123](http://127.0.0.1:43123).
 | `STRIPE_SECRET_KEY` | Live or test Stripe secret used to create and verify Checkout Sessions |
 | `STRIPE_PRICE_ID` | Defaults to `price_1UsHKuJX7P4FcFtYNiOuDmev` (US$7 one-time) |
 | `STRIPE_WEBHOOK_SECRET` | Optional. Enables signed webhook fulfillment and refund revocation |
-| `AI_API_KEY` | OpenAI-compatible API key used only after payment |
-| `AI_BASE_URL` | Defaults to `https://api.openai.com/v1` |
-| `AI_MODEL` | Defaults to `gpt-4o-mini` |
+| `GEMINI_API_KEY` | Preferred key. Calls Gemini `gemini-2.5-flash` after payment |
+| `AI_API_KEY` | Fallback OpenAI-compatible key if `GEMINI_API_KEY` is unset |
+| `AI_BASE_URL` | Optional override. Gemini default is `https://generativelanguage.googleapis.com/v1beta/openai` |
+| `AI_MODEL` | Optional override. Gemini default is `gemini-2.5-flash` |
 | `DOWNLOAD_TOKEN_SECRET` | Optional. Generated and stored by the app when unset |
 | `APP_BASE_URL` | Optional. When unset, success and cancel URLs use the incoming request host |
 | `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | Used first when set |

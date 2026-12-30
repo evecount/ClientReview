@@ -4,6 +4,8 @@ export const PRICE_CURRENCY = "usd";
 export const DEFAULT_STRIPE_PRICE_ID = "price_1UsHKuJX7P4FcFtYNiOuDmev";
 export const DEFAULT_AI_BASE_URL = "https://api.openai.com/v1";
 export const DEFAULT_AI_MODEL = "gpt-4o-mini";
+export const DEFAULT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
+export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 
 export const MAX_FEEDBACK_CHARS = 20_000;
 export const MIN_FEEDBACK_CHARS = 24;
@@ -26,12 +28,32 @@ export function stripePriceId(): string {
   return process.env.STRIPE_PRICE_ID?.trim() || DEFAULT_STRIPE_PRICE_ID;
 }
 
+export function geminiApiKey(): string {
+  return process.env.GEMINI_API_KEY?.trim() ?? "";
+}
+
+export function fallbackAiApiKey(): string {
+  return process.env.AI_API_KEY?.trim() ?? "";
+}
+
+export function aiApiKey(): string {
+  return geminiApiKey() || fallbackAiApiKey();
+}
+
+export function usingGemini(): boolean {
+  return geminiApiKey() !== "";
+}
+
 export function aiBaseUrl(): string {
-  return (process.env.AI_BASE_URL?.trim() || DEFAULT_AI_BASE_URL).replace(/\/$/, "");
+  const configured = process.env.AI_BASE_URL?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+  return (usingGemini() ? DEFAULT_GEMINI_BASE_URL : DEFAULT_AI_BASE_URL).replace(/\/$/, "");
 }
 
 export function aiModel(): string {
-  return process.env.AI_MODEL?.trim() || DEFAULT_AI_MODEL;
+  const configured = process.env.AI_MODEL?.trim();
+  if (configured) return configured;
+  return usingGemini() ? DEFAULT_GEMINI_MODEL : DEFAULT_AI_MODEL;
 }
 
 export function isPublishedHost(): boolean {
