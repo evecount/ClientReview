@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ebedf9;
+  color: #1c2744;
+  font-family: Inter, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-headline {
+  font-family: "Space Grotesk", sans-serif;
+}
