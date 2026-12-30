@@ -40,6 +40,15 @@ next-env.d.ts
 .genkit/*
 .env*
 
+# packaged sell-once app
+/packaged/node_modules
+/packaged/.next
+/packaged/.data
+/packaged/*.db
+/packaged/.env
+/packaged/.env.*
+!/packaged/.env.example
+
 # firebase
 firebase-debug.log
 firestore-debug.log
